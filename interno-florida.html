@@ -1,0 +1,235 @@
+<meta charset="utf-8">
+<title>INTERNO · Florida — Opciones y Comisiones | Prodezk</title>
+<style>
+  :root {
+    --paper: #FCFBF7; --panel: #F4F0E6; --line: #DED8C6; --line-soft: #E9E4D4;
+    --ink: #1D2B24; --ink-2: #55635B; --ink-3: #7E8A81;
+    --pine: #0F3D2E; --pine-2: #1A5943; --pine-text: #0F3D2E;
+    --gold: #A9853F; --gold-text: #8A6C2F;
+    --good-bg: #E4EEE4; --warn-bg: #F3ECD9; --alert: #8C3A2B; --alert-bg: #F5E7E1;
+    --shadow: 0 1px 2px rgba(29,43,36,.05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #121917; --panel: #19231F; --line: #2C3A33; --line-soft: #24312B;
+      --ink: #E7E3D6; --ink-2: #A8B2A9; --ink-3: #7C877E;
+      --pine: #0F3D2E; --pine-2: #1A5943; --pine-text: #8FC7AC;
+      --gold: #C4A05E; --gold-text: #CFAE6C;
+      --good-bg: #1B2E24; --warn-bg: #2E2919; --alert: #E09A85; --alert-bg: #33211B;
+      --shadow: none;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #121917; --panel: #19231F; --line: #2C3A33; --line-soft: #24312B;
+    --ink: #E7E3D6; --ink-2: #A8B2A9; --ink-3: #7C877E; --pine: #0F3D2E; --pine-2: #1A5943;
+    --pine-text: #8FC7AC; --gold: #C4A05E; --gold-text: #CFAE6C; --good-bg: #1B2E24; --warn-bg: #2E2919;
+    --alert: #E09A85; --alert-bg: #33211B; --shadow: none;
+  }
+  :root[data-theme="light"] {
+    --paper: #FCFBF7; --panel: #F4F0E6; --line: #DED8C6; --line-soft: #E9E4D4;
+    --ink: #1D2B24; --ink-2: #55635B; --ink-3: #7E8A81; --pine: #0F3D2E; --pine-2: #1A5943;
+    --pine-text: #0F3D2E; --gold: #A9853F; --gold-text: #8A6C2F; --good-bg: #E4EEE4; --warn-bg: #F3ECD9;
+    --alert: #8C3A2B; --alert-bg: #F5E7E1; --shadow: 0 1px 2px rgba(29,43,36,.05);
+  }
+
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: "Avenir Next", Avenir, "Segoe UI", Seravek, system-ui, -apple-system, sans-serif; font-size: 16px; line-height: 1.6; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 24px 90px; }
+  h1, h2, h3 { font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif; font-weight: 600; line-height: 1.2; text-wrap: balance; margin: 0; }
+  h1 { font-size: clamp(26px, 4.5vw, 38px); }
+  h2 { font-size: clamp(21px, 3vw, 27px); }
+  h3 { font-size: 18px; }
+  p { margin: 0 0 13px; }
+  a { color: var(--pine-text); }
+  section { margin-top: 60px; }
+  .eyebrow { display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-text); margin-bottom: 10px; }
+  .lede { font-size: 17px; color: var(--ink-2); max-width: 66ch; }
+  .num, td.n, th.n { font-variant-numeric: tabular-nums; }
+
+  .intbar {
+    margin: 0 -24px; padding: 10px 24px;
+    background: var(--pine); color: #EFE8D6;
+    font-size: 12.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+    display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .masthead { padding-top: 34px; }
+  .firm { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; border-bottom: 2px solid var(--pine-text); padding-bottom: 12px; margin-bottom: 32px; }
+  .firm .name { font-family: "Iowan Old Style", Palatino, Georgia, serif; font-size: 19px; font-weight: 700; letter-spacing: 0.04em; color: var(--pine-text); }
+  .firm .tag { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+  .meta { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px 26px; font-size: 14px; color: var(--ink-2); }
+  .meta b { color: var(--ink); }
+
+  .twrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); margin-top: 20px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line-soft); vertical-align: top; }
+  thead th { font-size: 11px; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-3); font-weight: 700; background: var(--panel); border-bottom: 1px solid var(--line); }
+  tbody tr:last-child td { border-bottom: 0; }
+  td.n, th.n { text-align: right; white-space: nowrap; }
+  .hi td { background: var(--good-bg); }
+
+  .box { border: 1px solid var(--line); border-left: 4px solid var(--pine-2); border-radius: 6px; background: var(--panel); padding: 16px 20px; margin-top: 18px; }
+  .box.warn { border-left-color: var(--gold); background: var(--warn-bg); }
+  .box.alert { border-left-color: var(--alert); background: var(--alert-bg); }
+  .box h3 { margin-bottom: 8px; }
+  .box p, .box li { font-size: 14.5px; color: var(--ink-2); }
+  .box ul, .box ol { margin: 6px 0 0; padding-left: 19px; }
+  .box li { margin-bottom: 5px; }
+  .box b { color: var(--ink); }
+
+  ul.tight { margin: 10px 0 0; padding-left: 20px; }
+  ul.tight li { margin-bottom: 6px; color: var(--ink-2); font-size: 15px; }
+  ul.tight b { color: var(--ink); }
+  .fine { font-size: 13px; color: var(--ink-3); }
+
+  ol.steps { margin: 18px 0 0; padding: 0; list-style: none; counter-reset: st; display: grid; gap: 9px; }
+  ol.steps li { counter-increment: st; display: grid; grid-template-columns: 32px 1fr; gap: 12px; align-items: start; border: 1px solid var(--line); border-radius: 6px; padding: 11px 15px; background: var(--paper); font-size: 14.5px; }
+  ol.steps li::before { content: counter(st); font-weight: 700; font-size: 14px; color: var(--gold-text); border: 1px solid var(--line); border-radius: 50%; width: 28px; height: 28px; display: grid; place-items: center; background: var(--panel); font-variant-numeric: tabular-nums; }
+  ol.steps b { color: var(--ink); }
+  ol.steps .who { display: block; font-size: 12px; color: var(--ink-3); margin-top: 2px; }
+
+  .foot { margin-top: 70px; border-top: 1px solid var(--line); padding-top: 18px; font-size: 12.5px; color: var(--ink-3); }
+</style>
+
+<div class="wrap">
+  <div class="intbar"><span>Uso interno Prodezk — no compartir con el cliente</span><span>Caso Manakin · ago 2026</span></div>
+
+  <header class="masthead">
+    <div class="firm">
+      <span class="name">PRODEZK</span>
+      <span class="tag">Análisis interno del caso</span>
+    </div>
+    <span class="eyebrow">Interno · Caso Andrea / Manakin Nature Tours</span>
+    <h1>Opciones Florida: fit del cliente, economía de intermediación y plan de registro</h1>
+    <div class="meta">
+      <span>Fecha <b>8 de agosto de 2026</b></span>
+      <span>Cliente llega <b>jueves 13 de agosto</b></span>
+      <span>Documento cliente <b><a href="https://claude.ai/code/artifact/3de3547e-5177-4381-a52d-75ea8235946d">landing pública (sin comisiones)</a></b></span>
+    </div>
+  </header>
+
+  <section>
+    <span class="eyebrow">Marco del caso</span>
+    <h2>Alcance actualizado</h2>
+    <ul class="tight">
+      <li><b>Capital $400–450k = cuota inicial (30–40%) + costos</b>, resto financiado (instrucción de Andrés, 8-ago; el correo original del equipo decía "usar 60–70% del capital" — el landing presenta capital requerido exacto por camino, así ambas lecturas quedan cubiertas).</li>
+      <li><b>Poder de compra: hasta ~$1.3M.</b> Esto mete en juego los edificios Airbnb de Miami con 3 hab (la especificación literal de la clienta) y el segmento premium de Orlando.</li>
+      <li><b>Solo obra nueva / proyectos activos de desarrolladores</b> — donde hay co-op o comisión de desarrollador. La propiedad usada quedó fuera; el landing lo justifica ante el cliente por incentivos, garantía y velocidad de cierre (argumentos reales).</li>
+      <li>Crédito extranjeras: DSCR 30–40% inicial; edificios Miami = condotel (30–40%, tasa +0.5–1%). Pre-aprobación 48–72 h con America Mortgages / Waltz / Milo / A&amp;D vía bróker.</li>
+    </ul>
+  </section>
+
+  <section>
+    <span class="eyebrow">La tabla que importa</span>
+    <h2>Opciones × comisión estimada</h2>
+    <p class="lede">Comisión estimada = precio × co-op. Donde el % no está publicado se usa la norma de mercado (marcada "est."). Todo % no publicado se confirma por escrito al registrar al cliente — antes del jueves 13.</p>
+
+    <div class="twrap">
+      <table style="min-width:980px">
+        <thead>
+          <tr><th>Opción</th><th>Vendedor</th><th class="n">Precio obj.</th><th class="n">Co-op</th><th class="n">Comisión est.</th><th>Regla de registro</th><th>Fit cliente</th></tr>
+        </thead>
+        <tbody>
+          <tr class="hi"><td><b>Nexo Residences</b> — 3 hab torre</td><td>Fortune Dev. Sales (Fortune Intl + Blue Road)</td><td class="n">~$1,196,000</td><td class="n">3–6% est.*</td><td class="n"><b>$36–72k</b></td><td>Registrar bróker ANTES de contacto; norma precon Miami</td><td>Literal: 3 hab + Miami + Airbnb + amueblado. Capital ~$419k (tope)</td></tr>
+          <tr class="hi"><td><b>Nexo</b> — townhome TH106</td><td>Fortune Dev. Sales</td><td class="n">$1,478,050</td><td class="n">3–6% est.*</td><td class="n"><b>$44–89k</b></td><td>Ídem</td><td>Excede capital al 30% (~$517k) — solo con créditos del desarrollador</td></tr>
+          <tr class="hi"><td><b>Vida Residences</b> — 3 hab Edgewater</td><td>Urbana Group (ventas del desarrollador)</td><td class="n">$990,000</td><td class="n">3–6% est.*</td><td class="n"><b>$30–59k</b></td><td>Registrar bróker antes de contacto</td><td>Spec exacta bajo $1M; capital cómodo ~$347k. Verificar stock del desarrollador</td></tr>
+          <tr><td>Natiivo 3 hab (reventa)</td><td>MLS / listing broker</td><td class="n">$1,298,000</td><td class="n">2.5–3% MLS</td><td class="n">$32–39k</td><td>Co-op MLS estándar (sin registro previo)</td><td>Cierre exprés; no es obra nueva</td></tr>
+          <tr><td><b>Windsor Cay</b> 5 hab TH ×2</td><td>Pulte</td><td class="n">$613,190</td><td class="n">~2–3% est.*</td><td class="n">$12–18k</td><td>Bróker PRESENTE en primera visita; no retroactivo</td><td>Núcleo caminos 3 y 4; listas hoy</td></tr>
+          <tr><td>Windsor Cay 7 hab</td><td>Pulte</td><td class="n">$874,990</td><td class="n">~2–3% est.*</td><td class="n">$17–26k</td><td>Ídem</td><td>Protagonista Camino 2 (pro-forma del landing)</td></tr>
+          <tr><td>Windsor Cay 8 hab</td><td>Pulte</td><td class="n">$1,060,000</td><td class="n">~2–3% est.*</td><td class="n">$21–32k</td><td>Ídem</td><td>Tope Orlando; capital ~$451k (justo)</td></tr>
+          <tr><td>Paradiso Grande 5 hab (4 disponibles)</td><td>Park Square</td><td class="n">$799,990–869,000</td><td class="n">~3% est.*</td><td class="n">$24–26k</td><td>Registrar antes de visita — confirmar política: 407-529-3000</td><td>Premium I-Drive, 6 casas listas</td></tr>
+          <tr><td>Paradiso Grande 8 hab</td><td>Park Square</td><td class="n">$1,379,000</td><td class="n">~3% est.*</td><td class="n">~$41k</td><td>Ídem</td><td>Sobre capital salvo inicial 40%+</td></tr>
+          <tr><td>Solara 6–8 hab (últimas 4)</td><td>Mattamy</td><td class="n">$790,000–1,099,000</td><td class="n">~3% est.*</td><td class="n">$24–33k</td><td>Registrar/acompañar antes de visita (rebate brokers activos)</td><td>Cierre de proyecto = máxima flexibilidad de negociación</td></tr>
+          <tr><td>Elevated at Sonoma 6 hab+</td><td>Park Square</td><td class="n">$824,990+</td><td class="n">~3% est.*</td><td class="n">$25k+</td><td>Ídem Park Square</td><td>Ojo: $12,700 de fees únicos al cierre + HOA $597/mes</td></tr>
+          <tr><td>Tranquility / Dream 3–4 hab</td><td>Zenodro (programa VIP brokers)</td><td class="n">$549,900–589,900</td><td class="n">3–4% est.*</td><td class="n">$16–24k</td><td>Programa VIP de brokers aprobados — inscribirse antes</td><td>Ticket medio 3 hab exactas; canal LatAm</td></tr>
+          <tr><td>Encore Resort (reventa 8–11 hab)</td><td>MLS (Top Villas et al.)</td><td class="n">$894,000–1,239,000</td><td class="n">2.5–3% MLS</td><td class="n">$22–37k</td><td>Co-op MLS estándar</td><td>Obra nueva casi agotada; verificar quick-delivery real por teléfono</td></tr>
+          <tr><td>BellaVida III 4 hab+</td><td>Park Square Resort</td><td class="n">~$500s</td><td class="n">~3% est.*</td><td class="n">~$15k+</td><td>Ídem Park Square</td><td>Lista de espera pre-aprobados</td></tr>
+          <tr><td>Mirada 4 hab (renta larga)</td><td>D.R. Horton</td><td class="n">$392,975</td><td class="n"><b>3% publicado</b> (Tampa escala a 4% con volumen)</td><td class="n">$11.8k</td><td>Registrar en/antes de primera visita + acompañar</td><td>Puerta 2 del Camino 3</td></tr>
+          <tr><td>Berry Bay / NRR / Homestead (por puerta)</td><td>D.R. Horton / Pulte</td><td class="n">$332,000–540,000</td><td class="n">3% DRH publicado / Pulte est.</td><td class="n">$10–16k</td><td>Ídem</td><td>Puertas de renta larga adicionales</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fine" style="margin-top:10px">*No publicado — norma de mercado: precon Miami paga 3–6% (fuentes públicas citan hasta 5–7%); co-op obra nueva Orlando ~3%. Confirmar por escrito por comunidad al registrar. Lennar (2–3%, promos a 5%) no tiene inventario STR abierto en Orlando hoy — Storey Drive (I-Drive) está en waitlist: <b>inscribir a Prodezk/bróker aliado ya</b> para el pipeline futuro.</p>
+
+    <div class="box">
+      <h3>Lectura rápida de la economía</h3>
+      <ul>
+        <li><b>Máximo valor: la ruta Miami.</b> Nexo torre 3 hab ($36–72k est.) o Vida ($30–59k est.) pagan 2–4× lo que paga una puerta de Orlando — y además son la especificación literal de la clienta (3 hab, Miami, Airbnb, amueblado). El landing la presenta como "Camino 1 — su especificación exacta".</li>
+        <li><b>Mejor probabilidad de cierre: Orlando.</b> Windsor Cay 7 hab ($17–26k) o Paradiso 5 hab ($24–26k) — inventario físico que se puede tocar el jueves, constructores conocidos, matemática de capital holgada.</li>
+        <li><b>Doble comisión: Camino 3</b> (dos puertas) = dos co-ops ($24–34k combinado est.) y despliega ~$383k del capital.</li>
+        <li>Todos los caminos del landing pagan. La clienta elige; ninguna elección nos deja fuera.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <span class="eyebrow">Lo urgente</span>
+    <h2>Plan de registro — la comisión se gana o se pierde esta semana</h2>
+    <div class="box alert">
+      <h3>Regla de oro (aplica a TODOS los vendedores)</h3>
+      <p>El bróker debe estar <b>registrado ANTES del primer contacto del cliente</b> con cada constructor/desarrollador, y en Lennar/Pulte/D.R. Horton debe <b>acompañar físicamente la primera visita</b>. Un formulario web, una llamada o un walk-in de Andrea sin registro previo <b>mata la comisión de forma permanente e irreversible</b> en ese proyecto. Instruir explícitamente a la clienta: ninguna visita ni formulario por su cuenta — todo pasa por nosotros. Registros Lennar valen 60–90 días; sobra para decidir.</p>
+    </div>
+    <ol class="steps">
+      <li><div><b>Hoy viernes 8:</b> activar al corredor aliado licenciado en Florida (bróker de registro del caso). Sin él no hay co-op legal.<span class="who">Andrés</span></div></li>
+      <li><div><b>Lunes 10:</b> registrar cliente + bróker por escrito en: Fortune Development Sales (Nexo), Urbana/Vida (Edgewater), Pulte (Windsor Cay — y NRR si aplica), Park Square (Paradiso/Sonoma/BellaVida — tel. 407-529-3000), Mattamy (Solara), Zenodro programa VIP (Tranquility), D.R. Horton (Mirada/Berry Bay). Pedir co-op % y política de registro POR ESCRITO en cada respuesta.<span class="who">Bróker aliado + Andrés</span></div></li>
+      <li><div><b>Lunes 10:</b> inscribirse en la waitlist de brokers de Lennar Storey Drive (pipeline futuro, sin costo).<span class="who">Bróker aliado</span></div></li>
+      <li><div><b>Martes 11–miércoles 12:</b> agenda confirmada de visitas 13–16 con asesor asignado por proyecto; lista de precios/inventario del día de cada uno; pre-aprobación DSCR de la clienta en curso (mejora negociación Y la prioridad en BellaVida).<span class="who">Bróker aliado + Prodezk</span></div></li>
+      <li><div><b>Jueves 13 en adelante:</b> bróker (o asociado) presente en la primera visita de CADA proyecto. Sin excepciones — Pulte no reconoce registro retroactivo.<span class="who">Bróker aliado</span></div></li>
+    </ol>
+  </section>
+
+  <section>
+    <span class="eyebrow">Marco legal</span>
+    <h2>Cómo cobra Prodezk (FS 475)</h2>
+    <div class="box warn">
+      <ul>
+        <li>Florida solo permite pagar comisiones inmobiliarias a <b>brókers licenciados en Florida</b> (FS 475.25(1)(h), 475.42(1)(d)). Pagos de referidos a personas sin licencia están prohibidos.</li>
+        <li>Ruta legal para Prodezk si no tiene licencia FL: <b>acuerdo de referido por escrito con el bróker aliado de registro</b> (los referidos puros a brókers licenciados en otro estado o país sí están permitidos; lo que no se permite es ejercer corretaje en FL — mostrar, negociar, asistir en nombre del comprador — sin licencia FL).</li>
+        <li>Consecuencia práctica: el bróker aliado firma los registros, acompaña las visitas y factura el co-op; Prodezk cobra vía el acuerdo de referido. Dejar el acuerdo firmado ANTES de los registros del lunes.</li>
+        <li>La comisión no se menciona al cliente ni aparece en el landing (la paga el vendedor; no cambia el precio del comprador — si preguntan, esa es la respuesta honesta).</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <span class="eyebrow">Antes de mostrar</span>
+    <h2>Verificaciones pendientes (llamadas de lunes)</h2>
+    <ul class="tight">
+      <li><b>Nexo:</b> lista de precios vigente de torre 3 hab (el "desde $1,195,900" es cotización abr-2024 — probable ajuste), HOA $/pie², % AvantStay, lista de prestamistas preferidos y clasificación condotel, ventana real de cierre post-TCO, co-op %.</li>
+      <li><b>Vida Edgewater:</b> conflicto de fuentes en entrega (2024 vs 2026) — confirmar estado real y stock del desarrollador de 3 hab a $990k; HOA; co-op %.</li>
+      <li><b>Encore:</b> ¿queda obra nueva quick-delivery real o solo reventa? Los "desde $400s" de agregadores están desactualizados; pedir inventario del día.</li>
+      <li><b>Solara:</b> ¿siguen las 4 casas del corte de mayo? (6 hab $790k es el gancho premium más barato).</li>
+      <li><b>Windsor Cay:</b> HOA exacta (Jome muestra "$600/año" — error de datos; esperar $500–700/mes), paquete de incentivos vigente de Pulte, y co-op %.</li>
+      <li><b>Elevated at Sonoma:</b> direcciones/precios de las 3 QMI.</li>
+      <li><b>Tranquility:</b> unidades terminadas hoy vs. en obra; HOA real (~$300 reportada); términos del programa VIP de brokers.</li>
+      <li><b>North River Ranch:</b> sucesor de la promo de tasa 3.99% que venció el 19-jul (¿aplica a extranjeras vía su hipotecaria? probablemente no — negociar equivalente).</li>
+      <li><b>Posner Reserve (Davenport):</b> comunidad STR nueva sonando en 2026 — pedir precios; posible carta adicional si el corredor de Four Corners no convence.</li>
+      <li><b>BellaVida:</b> HOA/CDD y mecánica de la lista de espera.</li>
+    </ul>
+  </section>
+
+  <section>
+    <span class="eyebrow">Cierre financiero</span>
+    <h2>Puntos de financiamiento que afectan la comisión</h2>
+    <ul class="tight">
+      <li><b>Incentivos atados a la hipotecaria del constructor</b> (Lennar Mortgage, Pulte Mortgage, DHI): extranjeras normalmente no califican con ellas → el incentivo publicado se encoge. Negociar el equivalente como descuento de precio o crédito de cierre. <b>El co-op no depende de qué hipotecaria se use</b> — se paga sobre el contrato.</li>
+      <li><b>Pre-aprobación DSCR esta semana</b> (America Mortgages / Waltz / Milo / A&amp;D vía bróker; para Miami, programa condotel). Sin pre-aprobación, BellaVida ni siquiera la atiende con prioridad y perdemos palanca en Solara/cierres de proyecto.</li>
+      <li><b>Fondos:</b> mover la inicial a cuenta EE. UU. ya (seasoning 60 días + trazabilidad). Si los fondos no alcanzan a reposar, algunos prestamistas aceptan carta de origen — el bróker hipotecario define; no prometer al cliente.</li>
+      <li><b>Nexo townhome $1.478M:</b> solo viable con créditos del desarrollador o inicial extra — no empujarlo; la torre 3 hab es el ticket correcto.</li>
+    </ul>
+  </section>
+
+  <section>
+    <span class="eyebrow">Manejo del caso</span>
+    <h2>Reglas de manejo</h2>
+    <ul class="tight">
+      <li>El cliente ve solo el <a href="https://claude.ai/code/artifact/3de3547e-5177-4381-a52d-75ea8235946d">landing público</a> (sin comisiones, sin este análisis).</li>
+      <li>Ninguna visita, llamada o formulario del cliente a vendedores sin registro previo nuestro.</li>
+      <li>Las cifras marcadas "est." o "verificar" no se afirman al cliente hasta confirmarlas por escrito.</li>
+      <li>El landing ya le pide al cliente elegir camino antes del lunes 10 — ese trigger dispara los registros del punto 2.</li>
+    </ul>
+  </section>
+
+  <footer class="foot">
+    <p>PRODEZK · Análisis interno del caso Manakin — 8 de agosto de 2026. Datos de mercado y precios verificados con fuentes públicas al 8-ago-2026; los porcentajes de co-op no publicados son estimaciones de norma de mercado y deben confirmarse por escrito con cada vendedor. No compartir fuera del equipo.</p>
+  </footer>
+</div>
